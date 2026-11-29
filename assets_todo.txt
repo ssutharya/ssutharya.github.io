@@ -1,0 +1,38 @@
+ASSETS TO MAKE LATER  (everything works with emoji/no sound until these exist)
+
+SPRITES  ->  site/assets/<name>.png   (transparent PNG, draw at 32x32, shown at 64px, pixel art)
+  Cat (2):       cat-sit, cat-lick
+  Goose (6):     goose-fly1, goose-fly2   wings up / wings down
+                 goose-sit, goose-honk    beak closed / beak open
+                 goose-eat                head down pecking
+                 crumb                    a small bread crumb (draw at 14x14)
+  Sunflower (2): sunflower1, sunflower2   gentle sway, two frames
+  Peashooter (2):peashooter1, peashooter-shoot   idle / mouth open
+  Pea (1):       pea                      draw at 10x10
+  Zombie (5):    zombie-walk1, zombie-walk2   walking, two frames
+                 zombie-noarm             missing an arm (shown from 55% scroll)
+                 zombie-noleg             missing arm and leg (from 80%)
+                 zombie-down              fallen over (end of page)
+  Draw your own versions in the Plants vs Zombies spirit, not copies of the game art.
+  Face the goose and zombie to the LEFT if they move left; the goose flies in from the left edge, so
+  you may want a right-facing goose.
+
+SOUNDS  ->  site/assets/sfx/<name>.mp3   (keep each under ~50KB, short, free to use e.g. CC0 on freesound.org)
+  honk.mp3     goose honk (plays 3 times in a row at LinkedIn, about 0.5s each)
+  crunch.mp3   goose eating the crumb (~1s, plays once)
+  meow.mp3     cat arriving
+  hit.mp3      soft pea-hits-zombie sound (plays on every hit while scrolling down, played at low volume)
+  brains.mp3   soft zombie 'brains' (plays on every 4th hit, never while scrolling up)
+
+VIDEOS  ->  site/assets/
+  skeleton1.mp4, skeleton2.mp4, skeleton3.mp4   (compress to a couple of MB each)
+  Play order: skeleton3 first, skeleton1 second, skeleton2 third. skeleton2 plays at 0.75 speed,
+  skeleton1 is drawn at 60% size on desktop. Numbers are at the top of the skeleton section in script.js.
+
+ADDED LATER
+  The goose now sits on the LinkedIn link all the time: it uses goose-sit and goose-honk.
+  Favicon: assets/favicon.png is a placeholder pixel sparkle. Replace it with your own 32x32 PNG any time.
+  Minigame (not built yet): goose-party (goose with a party hat, correct guess), goose-sad (wrong guess, optional),
+  and 3 pairs of short audio clips (one real, one fake each) from public datasets. Check each dataset's licence
+  and credit it on the page.
+  Honk: your car horn clip, trimmed to ~0.4s, as assets/sfx/honk.mp3.

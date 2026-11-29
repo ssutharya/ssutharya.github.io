@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>verified human ✓</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="dusk">
+<div class="sky" aria-hidden="true"></div>
+
+<main>
+  <header class="hero" data-mood="dusk">
+    <p class="hi">Hi, I'm Sutharya.</p>
+    <h1>Some voices lie.<br>I try to catch them.</h1>
+    <div class="idcard" aria-label="Profile">
+      <dl>
+        <div><dt>role</dt><dd>AI Research Engineer</dd><i class="tk"></i></div>
+        <div><dt>at</dt><dd>Voxmind</dd><i class="tk"></i></div>
+        <div><dt>work</dt><dd>making voice deepfake detection better</dd><i class="tk"></i></div>
+        <div><dt>study</dt><dd>final-year integrated MSc, CUSAT</dd><i class="tk"></i></div>
+      </dl>
+      <p id="vtxt">verifying…</p>
+    </div>
+  </header>
+
+  <section data-mood="dusk" aria-labelledby="exp">
+    <h2 id="exp">Where I've worked</h2>
+    <div class="timeline">
+      <article class="job">
+        <h3><button class="job-btn" aria-expanded="false" aria-controls="j1">AI Research Engineer, Voxmind<span class="when">Aug 2026 – now</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
+        <p class="teaser">Research on making fake voices easier to catch.</p>
+        <div class="job-body" id="j1" hidden><ul><li>On the research side of the detection system, working on making it better at its main job. The details stay confidential.</li></ul></div>
+      </article>
+      <article class="job">
+        <h3><button class="job-btn" aria-expanded="false" aria-controls="j2">Remote Intern, Ekalavya AI<span class="when">Jul 2025 – Mar 2026</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
+        <p class="teaser">Knowledge graphs you can fly through.</p>
+        <div class="job-body" id="j2" hidden><ul>
+          <li>Built React and Next.js frontends for EdTech apps with TypeScript and Tailwind, connected to FastAPI backends through OpenAPI-generated clients.</li>
+          <li>Built knowledge graph visualizations with Three.js and D3, plus multi-step document processing workflows.</li></ul></div>
+      </article>
+      <article class="job">
+        <h3><button class="job-btn" aria-expanded="false" aria-controls="j3">Research Intern, IIT Madras<span class="when">May – Jul 2025</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
+        <p class="teaser">Finding equations hiding in turbulent flow.</p>
+        <div class="job-body" id="j3" hidden><ul><li>Identified nonlinear dynamics in coherent fluid structures with SINDy and autoencoders, using MATLAB preprocessing and sparse equation extraction.</li></ul></div>
+      </article>
+      <article class="job">
+        <h3><button class="job-btn" aria-expanded="false" aria-controls="j4">Research Intern, IISER Thiruvananthapuram<span class="when">May – Jul 2024</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
+        <p class="teaser">Breast cancer from mammograms, 97.02% accuracy.</p>
+        <div class="job-body" id="j4" hidden><ul>
+          <li>DenseNet reached 97.02% on INbreast, benchmarked against ResNet and MobileNet for low-resource deployment.</li>
+          <li>Explored test-time training and a hybrid Vision Transformer–MobileNet.</li></ul></div>
+      </article>
+    </div>
+  </section>
+
+  <section data-mood="dark" aria-labelledby="work">
+    <h2 id="work">CAFNet, and where it broke</h2>
+    <p>A model under 600K parameters that labels audio real, fake, or half-fake, and finds the splice. Trained on MLADDC across 20 languages: 96.76% binary accuracy, 92.71% three-class, 0.075 s temporal error.</p>
+    <p>Then I tested it on a different dataset and it fell apart. Fine-tuning collapsed the cross-domain AUC even with gentle learning rates. That failure is the part I care about, and why I'm looking at adapter-based and continual adaptation.</p>
+    <p><a href="https://arxiv.org/abs/2605.29531">Preprint</a> · <a href="https://github.com/ssutharya/Audio_Deepfake_Detection">Code</a></p>
+  </section>
+
+  <section data-mood="grove" aria-labelledby="contact">
+    <h2 id="contact">Say hi. I'll reply eventually.</h2>
+    <p class="links"><a href="https://github.com/ssutharya">GitHub</a> · <span class="perch"><a id="linkedin" href="https://www.linkedin.com/in/ssutharya">LinkedIn</a><span id="pgoose" class="sprite" aria-hidden="true"></span></span> · <a href="mailto:sutharya8@gmail.com">Email</a> · <a href="https://drive.google.com/file/d/1oPmKBo_ZETrYlni8Hi8BKgoLvOwBUhZD/view?usp=drive_link">Resume</a></p>
+    <footer>Made in VS Code. The goose is <button id="unpaid" type="button">unpaid</button>.</footer>
+  </section>
+</main>
+
+<div id="lawn" aria-hidden="true">
+  <canvas id="grass"></canvas>
+  <div id="sun" class="sprite"></div>
+  <div id="shooter" class="sprite"></div>
+  <div id="zombie" class="sprite"></div>
+</div>
+<canvas id="gag" aria-hidden="true"></canvas>
+<video id="vid" playsinline preload="auto" aria-hidden="true"></video>
+<div id="crumb" class="sprite small" hidden aria-hidden="true"></div>
+<div id="cat" class="sprite" hidden aria-hidden="true"></div>
+<div id="toast" role="status"><b>Sutharya</b><span id="toast-text"></span></div>
+<button id="snd" type="button">sound: on</button>
+<script src="script.js"></script>
+</body>
+</html>
