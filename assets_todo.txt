@@ -36,3 +36,10 @@ ADDED LATER
   and 3 pairs of short audio clips (one real, one fake each) from public datasets. Check each dataset's licence
   and credit it on the page.
   Honk: your car horn clip, trimmed to ~0.4s, as assets/sfx/honk.mp3.
+
+LATER / IDEAS
+  Background music: assets/sfx/bgm.mp3, your own silly track. Loop it, keep it quiet and under ~1MB. It should only
+  start after the first click (browser rule) and respect the sound toggle. Not wired up yet.
+  Pea-hit volume is 0.08 in script.js (sfx('hit', .08)).
+  Skeleton border lines: EDGE in script.js crops pixels off every edge of the keyed video. Or crop the files:
+    ffmpeg -i in.mp4 -vf "crop=iw-8:ih-8:4:4" out.mp4

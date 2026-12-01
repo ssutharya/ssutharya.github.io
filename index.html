@@ -14,61 +14,116 @@
 <div class="sky" aria-hidden="true"></div>
 
 <main>
-  <header class="hero" data-mood="dusk">
-    <p class="hi">Hi, I'm Sutharya.</p>
-    <h1>Some voices lie.<br>I try to catch them.</h1>
-    <div class="idcard" aria-label="Profile">
-      <dl>
-        <div><dt>role</dt><dd>AI Research Engineer</dd><i class="tk"></i></div>
-        <div><dt>at</dt><dd>Voxmind</dd><i class="tk"></i></div>
-        <div><dt>work</dt><dd>making voice deepfake detection better</dd><i class="tk"></i></div>
-        <div><dt>study</dt><dd>final-year integrated MSc, CUSAT</dd><i class="tk"></i></div>
-      </dl>
-      <p id="vtxt">verifying…</p>
-    </div>
-  </header>
+  <div class="hero-pin">
+    <header class="hero" data-mood="dusk">
+      <div class="hero-copy">
+        <p class="hi">Hi, I'm Sutharya.</p>
+        <h1>Some voices lie.<br>I try to catch them.</h1>
+      </div>
+      <div class="idcard" aria-label="Profile">
+        <dl>
+          <div><dt>role</dt><dd>AI Research Engineer</dd><i class="tk"></i></div>
+          <div><dt>at</dt><dd>Voxmind</dd><i class="tk"></i></div>
+          <div><dt>work</dt><dd>making voice deepfake detection better</dd><i class="tk"></i></div>
+          <div><dt>study</dt><dd>final-year integrated MSc, CUSAT</dd><i class="tk"></i></div>
+        </dl>
+        <p id="vtxt">verifying…</p>
+      </div>
+    </header>
+  </div>
 
-  <section data-mood="dusk" aria-labelledby="exp">
-    <h2 id="exp">Where I've worked</h2>
+  <section class="split" data-mood="dusk" aria-labelledby="exp">
+    <h2 id="exp">What I worked on<small>and where</small></h2>
     <div class="timeline">
       <article class="job">
         <h3><button class="job-btn" aria-expanded="false" aria-controls="j1">AI Research Engineer, Voxmind<span class="when">Aug 2026 – now</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
-        <p class="teaser">Research on making fake voices easier to catch.</p>
-        <div class="job-body" id="j1" hidden><ul><li>On the research side of the detection system, working on making it better at its main job. The details stay confidential.</li></ul></div>
+        <p class="teaser">The research side of voice deepfake detection: making it harder to fool.</p>
+        <div class="job-body" id="j1"><div class="jb-in swap"><ul class="pl"><li>I'm on the research side of a system that tells real voices from fake ones. The details are confidential.</li></ul>
+          <ul class="jg"><li>Research on anti-spoofing and voice deepfake detection. The details are confidential.</li></ul></div></div>
       </article>
       <article class="job">
         <h3><button class="job-btn" aria-expanded="false" aria-controls="j2">Remote Intern, Ekalavya AI<span class="when">Jul 2025 – Mar 2026</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
-        <p class="teaser">Knowledge graphs you can fly through.</p>
-        <div class="job-body" id="j2" hidden><ul>
-          <li>Built React and Next.js frontends for EdTech apps with TypeScript and Tailwind, connected to FastAPI backends through OpenAPI-generated clients.</li>
-          <li>Built knowledge graph visualizations with Three.js and D3, plus multi-step document processing workflows.</li></ul></div>
+        <p class="teaser">Frontend work for EdTech apps, including interactive knowledge-graph views.</p>
+        <div class="job-body" id="j2"><div class="jb-in swap"><ul class="pl"><li>Built the screens people see in learning apps, and visual maps that show how ideas in a document connect.</li></ul>
+          <ul class="jg"><li>Built React and Next.js frontends with TypeScript and Tailwind, connected to FastAPI backends through OpenAPI-generated clients.</li><li>Built knowledge graph visualizations with Three.js and D3, plus multi-step document processing workflows.</li></ul></div></div>
       </article>
       <article class="job">
         <h3><button class="job-btn" aria-expanded="false" aria-controls="j3">Research Intern, IIT Madras<span class="when">May – Jul 2025</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
-        <p class="teaser">Finding equations hiding in turbulent flow.</p>
-        <div class="job-body" id="j3" hidden><ul><li>Identified nonlinear dynamics in coherent fluid structures with SINDy and autoencoders, using MATLAB preprocessing and sparse equation extraction.</li></ul></div>
+        <p class="teaser">Recovering the equations behind swirling fluid flows from experimental data.</p>
+        <div class="job-body" id="j3"><div class="jb-in swap"><ul class="pl"><li>Used data from real fluid experiments to automatically work out the maths behind swirling flows.</li></ul>
+          <ul class="jg"><li>Identified nonlinear dynamics in coherent fluid structures with SINDy and autoencoders, using MATLAB preprocessing and sparse equation extraction.</li></ul></div></div>
       </article>
       <article class="job">
         <h3><button class="job-btn" aria-expanded="false" aria-controls="j4">Research Intern, IISER Thiruvananthapuram<span class="when">May – Jul 2024</span><span class="chev" aria-hidden="true">⌄</span></button></h3>
-        <p class="teaser">Breast cancer from mammograms, 97.02% accuracy.</p>
-        <div class="job-body" id="j4" hidden><ul>
-          <li>DenseNet reached 97.02% on INbreast, benchmarked against ResNet and MobileNet for low-resource deployment.</li>
-          <li>Explored test-time training and a hybrid Vision Transformer–MobileNet.</li></ul></div>
+        <p class="teaser">Teaching small neural networks to read mammograms, built to run on modest hardware.</p>
+        <div class="job-body" id="j4"><div class="jb-in swap"><ul class="pl"><li>Compared several image-recognition networks on mammograms to find one accurate and light enough for cheap hardware. The best reached 97% accuracy.</li><li>Also explored ways for small models to adapt on the fly.</li></ul>
+          <ul class="jg"><li>DenseNet reached 97.02% on INbreast, benchmarked against ResNet and MobileNet for low-resource deployment.</li><li>Explored test-time training and a hybrid Vision Transformer–MobileNet.</li></ul></div></div>
       </article>
     </div>
   </section>
 
-  <section data-mood="dark" aria-labelledby="work">
-    <h2 id="work">CAFNet, and where it broke</h2>
-    <p>A model under 600K parameters that labels audio real, fake, or half-fake, and finds the splice. Trained on MLADDC across 20 languages: 96.76% binary accuracy, 92.71% three-class, 0.075 s temporal error.</p>
-    <p>Then I tested it on a different dataset and it fell apart. Fine-tuning collapsed the cross-domain AUC even with gentle learning rates. That failure is the part I care about, and why I'm looking at adapter-based and continual adaptation.</p>
-    <p><a href="https://arxiv.org/abs/2605.29531">Preprint</a> · <a href="https://github.com/ssutharya/Audio_Deepfake_Detection">Code</a></p>
+  <section class="split" data-mood="dark" aria-labelledby="work">
+    <h2 id="work">CAFNet<small>when audio is only half fake</small></h2>
+    <div class="cafnet">
+      <div class="cafnet-text">
+        <p>Some deepfakes aren't fully fake. They're a real recording with a few seconds swapped in. CAFNet labels a clip real, fake or partially fake, and estimates where the splice happens.</p>
+        <div class="swap"><p class="pl">It listens to the audio in three different ways at once and lets them check each other. It was trained and tested on recordings in 20 languages.</p><p class="jg">Cross-attentive fusion over parallel MFCC, LFCC and Chroma-STFT branches with a BiLSTM regression head for splice boundaries. Under 600K parameters, trained on MLADDC (20 languages) as a joint three-class classifier and boundary regressor.</p></div>
+        <div class="swap"><p class="pl"><b>Where it broke.</b> On a different set of recordings it did badly, and trying to adapt it made things worse, even with very gentle training. That pushed me towards ways of adapting a model without disturbing what it already learned.</p><p class="jg"><b>Where it broke.</b> Cross-dataset generalisation failed: fine-tuning collapsed cross-domain AUC even with reduced backbone learning rates, motivating adapter-based and continual adaptation.</p></div>
+        <p class="btns"><a class="tw" data-tip="arxiv.org/abs/2605.29531" href="https://arxiv.org/abs/2605.29531">Preprint</a><a class="tw" data-tip="github.com/ssutharya/Audio_Deepfake_Detection" href="https://github.com/ssutharya/Audio_Deepfake_Detection">Code</a></p>
+      </div>
+      <dl class="stats">
+        <div><dt class="swap"><span class="pl">real vs fake</span><span class="jg">binary accuracy</span></dt><dd>96.76%</dd></div>
+        <div><dt class="swap"><span class="pl">real / fake / half-fake</span><span class="jg">three-class accuracy</span></dt><dd>92.71%</dd></div>
+        <div><dt class="swap"><span class="pl">splice location error</span><span class="jg">temporal MAE</span></dt><dd>0.075 s</dd></div>
+      </dl>
+    </div>
   </section>
 
-  <section data-mood="grove" aria-labelledby="contact">
+  <section class="split" data-mood="dark" aria-labelledby="more">
+    <h2 id="more">Other things I've built<small>some serious, some not</small></h2>
+    <div class="projects">
+      <article class="proj proj-wide">
+        <h3>GenZ Image Captioning</h3>
+        <p class="swap"><span class="pl">Describes a photo in words, then rewrites the description in chronically online slang. Trained on a small slice of a public photo-caption dataset, so the captions are confidently wrong.</span><span class="jg">Attention-based encoder-decoder captioner (InceptionResNetV2 encoder, GRU decoder with Luong-style attention) trained on a subset of COCO Captions, with top-k sampling and a slang rewriting pipeline.</span></p>
+        <div class="deck" tabindex="0" aria-label="Caption examples. Use the arrow keys to switch.">
+          <div class="stack">
+            <figure class="card" data-pos="0" data-tag="the decent one" data-note="" data-text="skibidi alert: this is a close up of the car looks like he is contemplating a way to long sign it's giving everything, everything.">
+              <img src="assets/cat.png" loading="lazy" alt="A close-up of a cat. Normal caption: this is a close up of the cat looks like he is contemplating a way to long sign.">
+            </figure>
+            <figure class="card" data-pos="1" data-tag="the failed one" data-note="&quot;banana&quot; probably wasn't in its vocabulary." data-text="core memory unlocked: a red piece of yellow vibing on top of a chair living rent free in my head.">
+              <img src="assets/banana.png" loading="lazy" alt="A virtual banana figure sitting on a chair. Normal caption: a red piece of yellow sitting on top of a chair.">
+            </figure>
+          </div>
+          <div class="cap">
+            <p class="tag"></p>
+            <p class="genz" aria-live="polite"></p>
+            <p class="note"></p>
+          </div>
+          <div class="deck-nav">
+            <button class="prev" type="button" aria-label="Previous example">←</button>
+            <span class="dots" aria-hidden="true"><i class="on"></i><i></i></span>
+            <button class="next" type="button" aria-label="Next example">→</button>
+          </div>
+        </div>
+        <p class="btns"><a class="tw" data-tip="github.com/ssutharya/GenZ_image_captioning" href="https://github.com/ssutharya/GenZ_image_captioning">Code</a></p>
+      </article>
+      <article class="proj">
+        <h3>ChaosNet Seismic</h3>
+        <p class="swap"><span class="pl">Tells earthquakes from background noise in seismic recordings, using a brain-inspired model built on chaos theory rather than a standard neural network. It reached 80% on a small 10-sample test, so it is a learning project.</span><span class="jg">ChaosNet (Topological Transitivity features, Generalized Luröth Series map, Euclidean-distance classification) on 2400-D IRIS seismic traces, quake vs noise. 150 samples, 80% on a 10-sample test after tuning q, b and epsilon.</span></p>
+        <p class="btns"><a class="tw" data-tip="github.com/ssutharya/ChaosNet-Seismic" href="https://github.com/ssutharya/ChaosNet-Seismic">Code</a></p>
+      </article>
+      <article class="proj todo">
+        <p class="tag">under construction</p>
+        <h3>Dash Doggo</h3>
+        <p>Classic snake game, but the snake is a dachshund. A minigame in the making.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" data-mood="grove" aria-labelledby="contact">
     <h2 id="contact">Say hi. I'll reply eventually.</h2>
-    <p class="links"><a href="https://github.com/ssutharya">GitHub</a> · <span class="perch"><a id="linkedin" href="https://www.linkedin.com/in/ssutharya">LinkedIn</a><span id="pgoose" class="sprite" aria-hidden="true"></span></span> · <a href="mailto:sutharya8@gmail.com">Email</a> · <a href="https://drive.google.com/file/d/1oPmKBo_ZETrYlni8Hi8BKgoLvOwBUhZD/view?usp=drive_link">Resume</a></p>
-    <footer>Made in VS Code. The goose is <button id="unpaid" type="button">unpaid</button>.</footer>
+    <p class="links"><a href="https://github.com/ssutharya">GitHub</a><span class="perch"><a id="linkedin" href="https://www.linkedin.com/in/ssutharya">LinkedIn</a><span id="pgoose" class="sprite" aria-hidden="true"></span></span><a id="email" href="mailto:sutharya8@gmail.com">Email</a><a href="https://drive.google.com/file/d/1oPmKBo_ZETrYlni8Hi8BKgoLvOwBUhZD/view?usp=drive_link">Resume</a></p>
+    <footer>The goose is <button id="unpaid" type="button">unpaid</button>.</footer>
   </section>
 </main>
 
@@ -83,7 +138,10 @@
 <div id="crumb" class="sprite small" hidden aria-hidden="true"></div>
 <div id="cat" class="sprite" hidden aria-hidden="true"></div>
 <div id="toast" role="status"><b>Sutharya</b><span id="toast-text"></span></div>
-<button id="snd" type="button">sound: on</button>
+<div class="tools">
+  <button id="jg" type="button" aria-pressed="false" aria-label="Toggle jargon"><span class="ic" id="jg-i" aria-hidden="true">Aa</span><span id="jg-t">jargon: off</span></button>
+  <button id="snd" type="button" aria-label="Toggle sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="snd-t">sound</span></button>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

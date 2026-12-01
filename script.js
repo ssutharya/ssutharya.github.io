@@ -7,7 +7,24 @@ function sfx(n, vol = .5) {
   if (!sound || reduce) return;
   try { const a = SFX[n] || (SFX[n] = new Audio(`assets/sfx/${n}.mp3`)); a.volume = vol; a.currentTime = 0; a.play().catch(() => {}); } catch {}
 }
-$('#snd').onclick = e => { sound = !sound; e.target.textContent = sound ? 'sound: on' : 'sound: off'; };
+// Browsers only allow sound after one click or key press on the page.
+let unlocked = false;
+const sndBtn = $('#snd'), sndT = $('#snd-t');
+function setSnd() {
+  sndBtn.classList.toggle('on', sound && unlocked);
+  sndT.textContent = !sound ? 'sound off' : unlocked ? 'sound on' : 'sound: click page';
+}
+function unlock() {
+  if (unlocked) return; unlocked = true; setSnd();
+  ['honk', 'crunch', 'meow', 'hit', 'brains'].forEach(n => { SFX[n] = SFX[n] || new Audio(`assets/sfx/${n}.mp3`); SFX[n].preload = 'auto'; });
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, unlock, { passive: true }));
+sndBtn.onclick = () => { sound = !sound; setSnd(); };
+setSnd();
+$('#jg').onclick = () => {
+  const on = document.body.classList.toggle('jargon');
+  $('#jg').setAttribute('aria-pressed', on); $('#jg-t').textContent = on ? 'jargon: on' : 'jargon: off'; $('#jg-i').textContent = on ? '∑∂' : 'Aa';
+};
 
 /* ---------- notification ---------- */
 let toastTimer;
@@ -39,15 +56,74 @@ for (let i = 0; i < 46; i++) {
 }
 
 /* ---------- sprites: assets/<name>.png if it exists, else an emoji ---------- */
+
+/* ---------- sprites made of text: white, see-through, and identical on every device ---------- */
+const ART = {
+  'goose-sit': String.raw`
+       _
+      (o>
+      ||
+   ,-'  \
+ <(_____ )
+   '~~~~'
+`.slice(1, -1),
+  'goose-honk': String.raw`
+       _
+      (O>>
+      ||
+   ,-'  \
+ <(_____ )
+   '~~~~'
+`.slice(1, -1),
+  'goose-fly1': String.raw`
+  \\   _
+   \\ (o>
+    \\||
+   ,-'  \
+ <(_____ )
+   '~~~~'
+`.slice(1, -1),
+  'goose-fly2': String.raw`
+       _
+      (o>
+      ||
+   ,-'  \
+ <(_____ )
+   //  \\
+  //    \\
+`.slice(1, -1),
+  'goose-eat': String.raw`
+   ,-'--.
+ <(_____ )
+   '~~~~'|
+         (o>
+`.slice(1, -1),
+  'cat-sit': String.raw`
+ /\_/\
+( o.o )
+ > ^ <
+ /   \
+(_/ \_)~
+`.slice(1, -1),
+  'cat-lick': String.raw`
+ /\_/\
+( -.- )
+ > p <
+ /   \
+(_/ \_)~
+`.slice(1, -1),
+  crumb: '.:',
+  pea: 'o'
+};
 const EMOJI = {
-  'goose-fly1': '🪿', 'goose-fly2': '🪿', 'goose-sit': '🪿', 'goose-honk': '🪿', 'goose-eat': '🪿', crumb: '🍞',
-  'cat-sit': '🐈', 'cat-lick': '😸',
   sunflower1: '🌻', sunflower2: '🌻', peashooter1: '🌱', 'peashooter-shoot': '🌱', pea: '🟢',
   'zombie-walk1': '🧟', 'zombie-walk2': '🧟', 'zombie-noarm': '🧟', 'zombie-noleg': '🧟', 'zombie-down': '🧟'
 };
 const have = {};
 Object.keys(EMOJI).forEach(k => { const i = new Image(); i.onload = () => { have[k] = true; if (k === 'peashooter1') frame(shooter, k); if (k === 'goose-sit') frame(pg, k); }; i.src = `assets/${k}.png`; });
 function frame(el, k) {
+  if (ART[k]) { el.classList.add('ascii'); el.style.backgroundImage = 'none'; el.textContent = ART[k]; return; }
+  el.classList.remove('ascii');
   if (have[k]) { el.style.backgroundImage = `url(assets/${k}.png)`; el.textContent = ''; }
   else { el.style.backgroundImage = 'none'; el.textContent = EMOJI[k]; }
 }
@@ -71,12 +147,15 @@ const off = document.createElement('canvas');
 const octx = off.getContext('2d', { willReadFrequently: true });
 let running = false, lastRun = 0, runs = 0, lastClip = -1;
 const KEY_HARD = 60, KEY_SOFT = 20;   // tune if green edges remain
+const EDGE = 3;                        // pixels cropped off every edge of the keyed frame (hides border lines)
 
 function keyFrame() {
   const w = off.width, h = off.height;
   octx.drawImage(vid, 0, 0, w, h);
   const img = octx.getImageData(0, 0, w, h), d = img.data;
   for (let i = 0; i < d.length; i += 4) {
+    const px = (i >> 2) % w, py = ((i >> 2) / w) | 0;
+    if (px < EDGE || py < EDGE || px >= w - EDGE || py >= h - EDGE) { d[i + 3] = 0; continue; }
     if (d[i] < 45 && d[i + 1] < 45 && d[i + 2] < 45) { d[i + 3] = 0; continue; }  // clip's black bars/frames
     const m = Math.max(d[i], d[i + 2]), k = d[i + 1] - m;
     if (k > KEY_HARD) d[i + 3] = 0;
@@ -130,7 +209,7 @@ async function skeleton() {
 document.querySelectorAll('.job-btn').forEach(b => b.addEventListener('click', () => {
   const open = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', open);
-  $('#' + b.getAttribute('aria-controls')).hidden = !open;
+  $('#' + b.getAttribute('aria-controls')).classList.toggle('open', open);
   if (open) skeleton();
 }));
 
@@ -162,48 +241,42 @@ async function honk() {
   goosed = true; gooseBusy = false;
   try { sessionStorage.setItem('goosed', '1'); } catch {}
 }
-addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse' || goosed || gooseBusy) return;
-  const r = link.getBoundingClientRect();
-  const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
-  if (Math.hypot(dx, dy) < 120) honk();
-});
+link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') honk(); });   // only hovering LinkedIn itself
 link.addEventListener('click', e => { if (!goosed) { e.preventDefault(); honk(); } });
 
-const FEED = ["thanks for feeding it. it will probably come back because of this.", 'oh...', 'alright.. maybe just..', 'maybe we should stop now..', "now now, I'll have to disable that button if you keep going"];
+const FEED = ["thanks for feeding it. it will expect this daily now.", 'oh...', 'alright.. maybe just..', 'maybe we should stop now..', "now now, I'll have to disable that button if you keep going", 'okay. that is it. the goose is full.'];
 let fed = 0;
 $('#unpaid').addEventListener('click', async () => {
   if (gooseBusy) return;
-  if (fed >= FEED.length) {
-    $('#unpaid').disabled = true; $('#unpaid').textContent = 'overfed';
-    toast('okay. that is it. the goose is full.'); return;
-  }
+  if (fed >= FEED.length) return;
   gooseBusy = true;
   const crumb = $('#crumb'), r = $('#unpaid').getBoundingClientRect(), cx = r.right + 10, cy = r.top - 6;
   if (!reduce) {
     const g = pg.getBoundingClientRect(), dx = cx - 20 - g.left, dy = cy - 40 - g.top, ms = Math.max(1000, Math.hypot(dx, dy) * 3);
     frame(crumb, 'crumb'); crumb.hidden = false; place(crumb, cx, cy, 0);
-    await fly(dx, dy, ms);                 // the LinkedIn goose goes to the crumb...
+    pg.classList.add('fly'); await fly(dx, dy, ms);
     sfx('crunch');
     await perch('goose-eat', 'goose-sit', '', 2);
     crumb.hidden = true;
     await fly(0, 0, ms);                   // ...and goes back to its spot
-    frame(pg, 'goose-sit');
+    frame(pg, 'goose-sit'); pg.classList.remove('fly');
   }
   toast(FEED[fed++]);
+  if (fed >= FEED.length) { $('#unpaid').disabled = true; $('#unpaid').textContent = 'overfed'; }
   gooseBusy = false;
 });
 
 /* ---------- cat: shows up when you go idle ---------- */
 const cat = $('#cat');
 const fine = matchMedia('(pointer:fine)').matches;
+const IDLE = fine ? 30000 : 60000;   // the cat waits longer on phones, where people just read
 let inside = false, idleTimer, catOn = false, lx = innerWidth / 2, ly = innerHeight * .6;
 async function catShow() {
   if (reduce || catOn || running || gooseBusy || !document.hasFocus() || (fine && !inside)) return;
   catOn = true;
   const y = Math.min(ly, innerHeight - 160);
   cat.hidden = false; frame(cat, 'cat-sit'); place(cat, innerWidth + 80, y, 0); cat.offsetWidth;
-  sfx('meow', .4); place(cat, lx + 20, y + 10, 2200); await wait(2250);
+  sfx('meow', .2); place(cat, lx + 20, y + 10, 2200); await wait(2250);
   if (!catOn) return;
   let n = 0;
   cat._t = setInterval(() => { const l = n++ % 2; frame(cat, l ? 'cat-lick' : 'cat-sit'); say(cat, l ? '*lick*' : ''); }, 350);
@@ -216,7 +289,7 @@ function catLeave() {
 }
 function poke(e) {
   if (e && e.clientX != null) { lx = e.clientX; ly = e.clientY; }
-  catLeave(); clearTimeout(idleTimer); idleTimer = setTimeout(catShow, 7000);
+  catLeave(); clearTimeout(idleTimer); idleTimer = setTimeout(catShow, IDLE);
 }
 ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel'].forEach(t => addEventListener(t, poke, { passive: true }));
 poke();
@@ -278,7 +351,7 @@ function shoot() {
 }
 function hitZombie() {
   hits++;
-  sfx('hit', .1);
+  sfx('hit', .08);
   if (hits % 4 === 0) sfx('brains', .3);   // only on hits, so never while scrolling up
   zombie.classList.add('hit'); setTimeout(() => zombie.classList.remove('hit'), 120);
 }
@@ -300,7 +373,7 @@ function updateSpine() {
   tl.style.setProperty('--fill', Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)));
 }
 function updateId() {
-  const p = Math.min(1, scrollY / (innerHeight * .45));
+  const p = Math.min(1, scrollY / (innerHeight * .6));
   idRows.forEach((r, i) => r.classList.toggle('ok', p >= (i + 1) / 5));
   idc.classList.toggle('ok', p >= 1);
   vtxt.textContent = p >= 1 ? 'verified human ✓' : 'verifying…';
@@ -313,3 +386,50 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
+
+/* ---------- email: copy to clipboard (mailto does nothing without a mail app) ---------- */
+$('#email').addEventListener('click', async e => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText('sutharya8@gmail.com'); toast('email copied: sutharya8@gmail.com'); }
+  catch { location.href = 'mailto:sutharya8@gmail.com'; }
+});
+
+
+/* ---------- caption deck: stacked cards, arrow keys or swipe, caption types itself out ---------- */
+const deck = $('.deck'), cards = [...deck.querySelectorAll('.card')], dots = [...deck.querySelectorAll('.dots i')];
+const genzEl = deck.querySelector('.genz');
+let di = 0, typing, deckSeen = false;
+function typeInto(el, text) {
+  clearInterval(typing); el.textContent = '';
+  if (reduce) { el.textContent = text; return; }
+  let i = 0;
+  typing = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typing); }, 28);
+}
+function setDeck(n) {
+  di = (n + cards.length) % cards.length;
+  cards.forEach((c, k) => c.dataset.pos = (k - di + cards.length) % cards.length);
+  dots.forEach((d, k) => d.classList.toggle('on', k === di));
+  const c = cards[di];
+  deck.querySelector('.cap .tag').textContent = c.dataset.tag;
+  deck.querySelector('.cap .note').textContent = c.dataset.note;
+  clearInterval(typing); genzEl.textContent = '';
+  if (deckSeen) typeInto(genzEl, c.dataset.text);
+}
+setDeck(0);
+new IntersectionObserver((es, o) => {
+  if (es[0].isIntersecting) { deckSeen = true; typeInto(genzEl, cards[di].dataset.text); o.disconnect(); }
+}, { threshold: .5 }).observe(deck);
+deck.querySelector('.prev').addEventListener('click', () => setDeck(di - 1));
+deck.querySelector('.next').addEventListener('click', () => setDeck(di + 1));
+cards.forEach((c, k) => c.addEventListener('click', () => { if (k !== di) setDeck(k); }));
+addEventListener('keydown', e => {
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && deck.matches(':hover, :focus-within')) {
+    e.preventDefault(); setDeck(di + (e.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+let swipeX = 0;
+deck.addEventListener('touchstart', e => { swipeX = e.touches[0].clientX; }, { passive: true });
+deck.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - swipeX;
+  if (Math.abs(dx) > 40) setDeck(di + (dx < 0 ? 1 : -1));
+});
