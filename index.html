@@ -79,6 +79,23 @@
     </div>
   </section>
 
+  <section class="split" data-mood="dark" aria-labelledby="game">
+    <h2 id="game">Real or fake?<small>four clips, one guess each</small></h2>
+    <div class="game" id="game-box">
+      <canvas id="wave" width="480" height="64" aria-hidden="true"></canvas>
+      <audio id="g-audio" preload="auto"></audio>
+      <div class="g-row">
+        <button id="g-play" type="button">▶ play</button>
+        <button class="ans" data-a="real" type="button" disabled>real voice</button>
+        <button class="ans" data-a="fake" type="button" disabled>AI voice</button>
+        <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+      </div>
+      <p id="g-res" aria-live="polite"></p>
+      <div class="gstage" id="g-stage"><pre id="g-goose" aria-hidden="true"></pre></div>
+      <button id="g-again" type="button" hidden>again ↺</button>
+    </div>
+  </section>
+
   <section class="split" data-mood="dark" aria-labelledby="more">
     <h2 id="more">Other things I've built<small>some serious, some not</small></h2>
     <div class="projects">
@@ -124,6 +141,7 @@
     <h2 id="contact">Say hi. I'll reply eventually.</h2>
     <p class="links"><a href="https://github.com/ssutharya">GitHub</a><span class="perch"><a id="linkedin" href="https://www.linkedin.com/in/ssutharya">LinkedIn</a><span id="pgoose" class="sprite" aria-hidden="true"></span></span><a id="email" href="mailto:sutharya8@gmail.com">Email</a><a href="https://drive.google.com/file/d/1oPmKBo_ZETrYlni8Hi8BKgoLvOwBUhZD/view?usp=drive_link">Resume</a></p>
     <footer>The goose is <button id="unpaid" type="button">unpaid</button>.</footer>
+    <p class="credits">Audio samples: EchoFake dataset.<!-- Once the extra assets are in, add: Fan-tribute sound effects and characters: Plants vs. Zombies (c) EA/PopCap, Minecraft (c) Mojang. --></p>
   </section>
 </main>
 

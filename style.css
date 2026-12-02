@@ -246,3 +246,28 @@ body.jargon .swap>.pl{opacity:0;visibility:hidden}
 .deck-nav button:hover,.deck-nav button:focus-visible{background:var(--bone);color:var(--ink)}
 .dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border:2px solid var(--bone)}
 .dots i.on{background:var(--bone)}
+
+/* phones: nothing may stretch the page sideways (that is what forced the zoom-out) */
+html{overflow-x:hidden}
+img{max-width:100%}
+@media (hover:none),(max-width:600px){.tw::after{display:none}}
+
+/* real or fake */
+.game{border:2px solid #f2ead844;padding:1.2rem;max-width:34rem}
+#wave{display:block;width:100%;height:auto;margin-bottom:1rem}
+.g-row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.g-row button,#g-again{cursor:pointer;color:var(--bone);background:none;border:2px solid #f2ead877;padding:.4rem 1rem;font:500 .9rem 'Bricolage Grotesque',sans-serif;transition:background .2s steps(3),color .2s steps(3)}
+.g-row button:hover:not(:disabled),#g-again:hover,.g-row button:focus-visible,#g-again:focus-visible{background:var(--bone);color:var(--ink)}
+.g-row button:disabled{opacity:.4;cursor:default}
+.g-row .dots{margin-left:auto}
+#g-res{min-height:1.6em;margin:.9rem 0 0}
+#g-goose{min-height:70px;margin:.4rem 0 0;font:700 10px/10px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:rgba(255,255,255,.88)}
+#g-again{margin-top:.5rem}
+#g-again[hidden]{display:none}
+#unpaid[aria-disabled=true]{text-decoration:line-through;cursor:default}
+.credits{margin:2.5rem 0 0;font-size:.8rem;opacity:.55}
+
+.gstage{position:relative;display:flex;justify-content:center;min-height:80px;margin:.4rem 0 0;overflow:hidden}
+#g-goose{min-height:0;margin:0;width:max-content}
+.cf{position:absolute;top:-6px;width:5px;height:5px;animation:cf 1.4s steps(7) forwards}
+@keyframes cf{to{transform:translateY(90px) rotate(200deg);opacity:.2}}

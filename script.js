@@ -98,6 +98,14 @@ const ART = {
    '~~~~'|
          (o>
 `.slice(1, -1),
+  'goose-sad': String.raw`
+       _
+      (-_>
+      ||
+   ,-'  \
+ <(_____ )
+   '~~~~'
+`.slice(1, -1),
   'cat-sit': String.raw`
  /\_/\
 ( o.o )
@@ -112,8 +120,7 @@ const ART = {
  /   \
 (_/ \_)~
 `.slice(1, -1),
-  crumb: '.:',
-  pea: 'o'
+  crumb: '.:'
 };
 const EMOJI = {
   sunflower1: '🌻', sunflower2: '🌻', peashooter1: '🌱', 'peashooter-shoot': '🌱', pea: '🟢',
@@ -194,7 +201,7 @@ async function runEmoji() {
   await s.animate([{ transform: `translateX(${innerWidth + 100}px) rotate(-10deg)` }, { transform: 'translateX(-160px) rotate(10deg)' }], { duration: 900, easing: 'linear' }).finished;
   s.remove();
 }
-const LINES = ["must've been the wind..", '...did you see that?', 'ok i am done now'];
+const LINES = ["must've been the wind..", '...did you see that?', "alright, I'll stop with that"];
 let opens = 0;
 async function skeleton() {
   if (running || runs >= 3 || Date.now() - lastRun < 6000) return;
@@ -245,14 +252,17 @@ link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') honk
 link.addEventListener('click', e => { if (!goosed) { e.preventDefault(); honk(); } });
 
 const FEED = ["thanks for feeding it. it will expect this daily now.", 'oh...', 'alright.. maybe just..', 'maybe we should stop now..', "now now, I'll have to disable that button if you keep going", 'okay. that is it. the goose is full.'];
-let fed = 0;
+let fed = 0, spam = 0, lastSpam = 0;
 $('#unpaid').addEventListener('click', async () => {
   if (gooseBusy) return;
-  if (fed >= FEED.length) return;
+  if (fed >= FEED.length) {   // already overfed: scold only if someone keeps clicking
+    if (++spam >= 3 && Date.now() - lastSpam > 8000) { toast('geez, stop spamming'); lastSpam = Date.now(); spam = 0; }
+    return;
+  }
   gooseBusy = true;
   const crumb = $('#crumb'), r = $('#unpaid').getBoundingClientRect(), cx = r.right + 10, cy = r.top - 6;
   if (!reduce) {
-    const g = pg.getBoundingClientRect(), dx = cx - 20 - g.left, dy = cy - 40 - g.top, ms = Math.max(1000, Math.hypot(dx, dy) * 3);
+    const g = pg.getBoundingClientRect(), dx = cx - g.width * 1.1 - g.left, dy = cy - g.height - g.top, ms = Math.max(1000, Math.hypot(dx, dy) * 3);
     frame(crumb, 'crumb'); crumb.hidden = false; place(crumb, cx, cy, 0);
     pg.classList.add('fly'); await fly(dx, dy, ms);
     sfx('crunch');
@@ -262,14 +272,14 @@ $('#unpaid').addEventListener('click', async () => {
     frame(pg, 'goose-sit'); pg.classList.remove('fly');
   }
   toast(FEED[fed++]);
-  if (fed >= FEED.length) { $('#unpaid').disabled = true; $('#unpaid').textContent = 'overfed'; }
+  if (fed >= FEED.length) { $('#unpaid').setAttribute('aria-disabled', 'true'); $('#unpaid').textContent = 'overfed'; }
   gooseBusy = false;
 });
 
 /* ---------- cat: shows up when you go idle ---------- */
 const cat = $('#cat');
 const fine = matchMedia('(pointer:fine)').matches;
-const IDLE = fine ? 30000 : 60000;   // the cat waits longer on phones, where people just read
+const IDLE = 15000;   // seconds of doing nothing before the cat shows up (raise it if it startles readers)
 let inside = false, idleTimer, catOn = false, lx = innerWidth / 2, ly = innerHeight * .6;
 async function catShow() {
   if (reduce || catOn || running || gooseBusy || !document.hasFocus() || (fine && !inside)) return;
@@ -403,7 +413,7 @@ function typeInto(el, text) {
   clearInterval(typing); el.textContent = '';
   if (reduce) { el.textContent = text; return; }
   let i = 0;
-  typing = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typing); }, 28);
+  typing = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typing); }, 12);
 }
 function setDeck(n) {
   di = (n + cards.length) % cards.length;
@@ -413,11 +423,12 @@ function setDeck(n) {
   deck.querySelector('.cap .tag').textContent = c.dataset.tag;
   deck.querySelector('.cap .note').textContent = c.dataset.note;
   clearInterval(typing); genzEl.textContent = '';
-  if (deckSeen) typeInto(genzEl, c.dataset.text);
+  if (c.dataset.done) genzEl.textContent = c.dataset.text;          // already seen: no retyping
+  else if (deckSeen) { typeInto(genzEl, c.dataset.text); c.dataset.done = '1'; }
 }
 setDeck(0);
 new IntersectionObserver((es, o) => {
-  if (es[0].isIntersecting) { deckSeen = true; typeInto(genzEl, cards[di].dataset.text); o.disconnect(); }
+  if (es[0].isIntersecting) { deckSeen = true; typeInto(genzEl, cards[di].dataset.text); cards[di].dataset.done = '1'; o.disconnect(); }
 }, { threshold: .5 }).observe(deck);
 deck.querySelector('.prev').addEventListener('click', () => setDeck(di - 1));
 deck.querySelector('.next').addEventListener('click', () => setDeck(di + 1));
@@ -433,3 +444,90 @@ deck.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - swipeX;
   if (Math.abs(dx) > 40) setDeck(di + (dx < 0 ? 1 : -1));
 });
+
+/* ---------- real-or-fake mini game (EchoFake samples in assets/sfx) ---------- */
+const GAME = [
+  { name: 'bonafide', real: true, label: 'real voice' },
+  { name: 'fake', real: false, label: 'AI voice' },
+  { name: 'replay_bonafide', real: true, label: 'real voice, replayed through a speaker' },
+  { name: 'replay_fake', real: false, label: 'AI voice, replayed through a speaker' }
+];
+const gAudio = $('#g-audio'), gWave = $('#wave'), gctx = gWave.getContext('2d');
+const gRes = $('#g-res'), gGoose = $('#g-goose'), gPlay = $('#g-play'), gAgain = $('#g-again');
+const gAns = [...document.querySelectorAll('#game-box .ans')], gDots = [...document.querySelectorAll('#game-box .dots i')];
+let gOrder = [], gi = 0, gScore = 0, gAnswered = false, gAC = null, gAnalyser = null, gLoop = false;
+
+function gShuffle(a) { return a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); }
+function gLoad(clip) {
+  gAudio.innerHTML = '';
+  const exts = ['wav', 'mp3', 'ogg', 'flac'];          // the first one that exists is used
+  exts.forEach((ext, k) => {
+    const s = document.createElement('source'); s.src = `assets/sfx/${clip.name}.${ext}`;
+    if (k === exts.length - 1) s.addEventListener('error', () => { gRes.textContent = 'clip not found'; });
+    gAudio.append(s);
+  });
+  gAudio.load();
+}
+function gSetup() {                                       // needs a click, so it runs on the first play
+  if (gAC) return;
+  try {
+    gAC = new (window.AudioContext || window.webkitAudioContext)();
+    const src = gAC.createMediaElementSource(gAudio);
+    gAnalyser = gAC.createAnalyser(); gAnalyser.fftSize = 128;
+    src.connect(gAnalyser); gAnalyser.connect(gAC.destination);
+  } catch { gAC = null; gAnalyser = null; }
+}
+function gDraw() {
+  const w = gWave.width, h = gWave.height, n = 32, bw = w / n;
+  gctx.clearRect(0, 0, w, h);
+  let d = null;
+  if (gAnalyser) { d = new Uint8Array(gAnalyser.frequencyBinCount); gAnalyser.getByteFrequencyData(d); }
+  gctx.fillStyle = 'rgba(242,234,216,.9)';
+  for (let k = 0; k < n; k++) {
+    const v = d ? d[Math.floor(k * d.length / n)] / 255 : 0;
+    const bh = Math.max(3, Math.round(v * h / 4) * 4);     // stepped bars, pixel feel
+    gctx.fillRect(k * bw + 2, h - bh, bw - 6, bh);
+  }
+  if (!gAudio.paused && !gAudio.ended) requestAnimationFrame(gDraw); else gLoop = false;
+}
+gAudio.addEventListener('play', () => { if (!gLoop) { gLoop = true; requestAnimationFrame(gDraw); } });
+gAudio.addEventListener('ended', gDraw);
+gAudio.addEventListener('playing', () => { if (!gAnswered) gAns.forEach(b => b.disabled = false); });
+
+function gShow(i) {
+  gi = i; gAnswered = false; gRes.textContent = ''; gGoose.textContent = '';
+  gAns.forEach(b => b.disabled = true);
+  gDots.forEach((d, k) => d.classList.toggle('on', k <= i));
+  gLoad(gOrder[i]);
+}
+function gStart() { gOrder = gShuffle(GAME); gScore = 0; gAgain.hidden = true; gShow(0); gDraw(); }
+function confetti() {                                      // a small handful of pieces falling beside the goose
+  if (reduce) return;
+  const stage = $('#g-stage'), cols = ['#a8c3a0', '#f2ead8', '#e6a8c0', '#e8c872', '#8fb7d6'];
+  for (let k = 0; k < 12; k++) {
+    const c = document.createElement('i'); c.className = 'cf';
+    c.style.cssText = `left:calc(50% + ${Math.round(Math.random() * 150 - 75)}px);background:${cols[k % cols.length]};animation-delay:${(Math.random() * .4).toFixed(2)}s;animation-duration:${(1.1 + Math.random() * .7).toFixed(2)}s`;
+    stage.append(c); setTimeout(() => c.remove(), 2200);
+  }
+}
+function gAnswer(a) {
+  if (gAnswered) return;
+  gAnswered = true; gAns.forEach(b => b.disabled = true);
+  const clip = gOrder[gi], ok = (a === 'real') === clip.real;
+  if (ok) gScore++;
+  gRes.textContent = (ok ? '✓ ' : '✗ ') + clip.label;
+  gGoose.textContent = ART[ok ? 'goose-sit' : 'goose-sad'];
+  if (ok) confetti();
+  setTimeout(() => {
+    if (gi < gOrder.length - 1) { gShow(gi + 1); gAudio.play().catch(() => {}); }   // next clip starts by itself
+    else { gRes.textContent = `${gScore} / ${gOrder.length}`; gGoose.textContent = ''; gAgain.hidden = false; }
+  }, 2400);
+}
+gPlay.addEventListener('click', async () => {
+  gSetup();
+  if (gAC && gAC.state === 'suspended') await gAC.resume();
+  gAudio.play().catch(() => {});
+});
+gAns.forEach(b => b.addEventListener('click', () => gAnswer(b.dataset.a)));
+gAgain.addEventListener('click', () => { gStart(); gAudio.play().catch(() => {}); });
+gStart();
